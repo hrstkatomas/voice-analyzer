@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Frequency Analyzer</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #00ff88;
+            margin-bottom: 30px;
+        }
+        
+        .controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #00ff88;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+        
+        button:hover {
+            background: #00cc6a;
+        }
+        
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+        }
+        
+        canvas {
+            display: block;
+            margin: 0 auto;
+            border: 1px solid #333;
+            background: #000;
+        }
+        
+        .info {
+            text-align: center;
+            margin-top: 20px;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Voice Frequency Analyzer</h1>
+        
+        <div class="controls">
+            <button id="startBtn">Start Analysis</button>
+            <button id="stopBtn" disabled>Stop Analysis</button>
+        </div>
+        
+        <canvas id="frequencyCanvas" width="1200" height="400"></canvas>
+        
+        <div class="info">
+            <p>Click "Start Analysis" to begin capturing audio from your microphone</p>
+            <p>The frequency spectrum will be displayed in real-time using WebAssembly FFT</p>
+        </div>
+    </div>
+    
+    <script src="audio-processor.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
